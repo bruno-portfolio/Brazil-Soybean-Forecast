@@ -409,8 +409,8 @@ def page_validacao():
             [
                 {
                     "Safra": ano_para_safra(f["test_year"]),
-                    "MAE (kg/ha)": f.get("metrics_combined", {}).get("mae_kg_ha"),
-                    "MAPE (%)": f.get("metrics_combined", {}).get("mape_percent"),
+                    "MAE (kg/ha)": f.get("metrics", {}).get("mae_kg_ha"),
+                    "MAPE (%)": f.get("metrics", {}).get("mape_percent"),
                     "n": f.get("n_test"),
                 }
                 for f in cv.get("folds", [])
@@ -780,7 +780,7 @@ def page_monitoramento():
             [
                 {
                     "Safra": ano_para_safra(f["test_year"]),
-                    "MAE (kg/ha)": f.get("metrics_combined", {}).get("mae_kg_ha"),
+                    "MAE (kg/ha)": f.get("metrics", {}).get("mae_kg_ha"),
                 }
                 for f in cv.get("folds", [])
             ]
