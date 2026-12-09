@@ -80,6 +80,7 @@ stages:
     deps:
       - src/ingest/fertilizante.py
       - configs/target.yaml
+      - configs/split.yaml
     outs:
       - data/processed/fertilizante_uf.parquet:
           cache: false
@@ -90,6 +91,7 @@ stages:
     deps:
       - src/ingest/seguro_rural.py
       - configs/target.yaml
+      - configs/split.yaml
     outs:
       - data/processed/seguro_rural.parquet:
           cache: false

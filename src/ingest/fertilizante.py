@@ -135,7 +135,7 @@ def main():
 
     config = load_config("target", section="target")
     year_start = config["year_start"]
-    year_end = config["year_end"]
+    year_end = max(load_config("split", section="split")["inference"]["years"])
 
     # Tentar ComexStat primeiro (por UF), depois ANDA (Brasil)
     df = asyncio.run(fetch_comexstat(year_start, year_end))

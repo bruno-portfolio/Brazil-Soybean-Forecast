@@ -66,7 +66,8 @@ def main():
     config = load_config("target", section="target")
     # PSR disponivel a partir de 2006
     year_start = max(config["year_start"], 2006)
-    df = asyncio.run(fetch_seguro_rural(year_start, config["year_end"]))
+    year_end = max(load_config("split", section="split")["inference"]["years"]) - 1
+    df = asyncio.run(fetch_seguro_rural(year_start, year_end))
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(OUTPUT_PATH, index=False)
