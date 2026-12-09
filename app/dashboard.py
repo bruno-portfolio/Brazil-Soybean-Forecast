@@ -275,7 +275,9 @@ def page_visao_geral():
             )
             fig_risk.update_layout(
                 title="Distribuicao por Rating",
-                annotations=[dict(text="Rating", x=0.5, y=0.5, font_size=14, showarrow=False)],
+                annotations=[
+                    {"text": "Rating", "x": 0.5, "y": 0.5, "font_size": 14, "showarrow": False}
+                ],
             )
             st.plotly_chart(fig_risk, use_container_width=True)
 
@@ -529,7 +531,7 @@ def page_municipio():
                 height=350,
                 yaxis_title="Produtividade (kg/ha)",
                 showlegend=False,
-                yaxis=dict(range=[0, row["pred_upper_80_kg_ha"] * 1.2]),
+                yaxis={"range": [0, row["pred_upper_80_kg_ha"] * 1.2]},
             )
 
             st.plotly_chart(fig, use_container_width=True)

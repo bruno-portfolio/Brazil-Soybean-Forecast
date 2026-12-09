@@ -116,7 +116,7 @@ def sample_municipalities_df():
 
     codes = []
     ufs = []
-    for i in range(n):
+    for _ in range(n):
         uf_code = np.random.choice(ufs_codes)
         muni_code = int(uf_code * 100000 + np.random.randint(1, 9999))
         codes.append(muni_code)
@@ -235,7 +235,6 @@ class TestValidateMunicipalityCount:
     def test_count_within_tolerance_pass(self, config):
         """Contagem dentro da tolerância deve passar."""
         expected = config["expected_municipalities"]
-        tolerance = config["tolerance"]
 
         df = pd.DataFrame(
             {

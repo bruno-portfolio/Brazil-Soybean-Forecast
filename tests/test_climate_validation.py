@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 
 import pandas as pd
 import pytest
+from pandera.errors import SchemaError
 
 from src.validation.climate import (
     calculate_coverage_stats,
@@ -253,7 +254,7 @@ class TestPanderaSchema:
         df = sample_climate_df.copy()
         df.loc[0, "precip"] = -5.0
         schema = get_climate_schema()
-        with pytest.raises(Exception):
+        with pytest.raises(SchemaError):
             schema.validate(df)
 
     def test_invalid_rh(self, sample_climate_df):
@@ -261,7 +262,7 @@ class TestPanderaSchema:
         df = sample_climate_df.copy()
         df.loc[0, "rh"] = 150.0  # Invalido
         schema = get_climate_schema()
-        with pytest.raises(Exception):
+        with pytest.raises(SchemaError):
             schema.validate(df)
 
     def test_nullable_columns(self, sample_climate_df):
