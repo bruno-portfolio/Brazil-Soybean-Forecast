@@ -23,12 +23,12 @@ install-dev:
 	pre-commit install
 
 lint:
-	ruff check src/ scripts/
-	ruff format --check src/ scripts/
+	ruff check .
+	ruff format --check .
 
 format:
-	ruff check --fix src/ scripts/
-	ruff format src/ scripts/
+	ruff check --fix .
+	ruff format .
 
 test:
 	pytest tests/ -v
