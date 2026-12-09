@@ -1,7 +1,7 @@
 # Brazil Soybean Yield Forecast
 
 ![CI](https://github.com/bruno-portfolio/Brazil-Soybean-Forecast/actions/workflows/ci.yml/badge.svg)
-![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![Model MAE](https://img.shields.io/badge/MAE-401_kg%2Fha-brightgreen)
 ![Features](https://img.shields.io/badge/Features-111-orange)
@@ -372,7 +372,7 @@ Additionally, **expanding-window temporal CV** validates the model across 8 inde
 ## Installation
 
 ### Requirements
-- Python 3.10+
+- Python 3.11+
 - 4GB RAM minimum
 - ~2GB disk space for data
 
