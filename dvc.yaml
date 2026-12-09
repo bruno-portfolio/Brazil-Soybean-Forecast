@@ -1,7 +1,4 @@
 # Pipeline DVC: orquestracao de DAG com artefatos versionados no git (cache: false).
-# Stages de ingest sao frozen (dependem de APIs externas/exports manuais) — rode
-# sob demanda com `dvc repro --force <stage>`. O core (build_features em diante)
-# reproduz a partir dos parquets commitados.
 
 stages:
   ingest_municipalities:
