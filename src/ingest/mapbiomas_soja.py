@@ -40,7 +40,7 @@ async def fetch_mapbiomas_soja() -> pd.DataFrame:
     logger.info("Buscando MapBiomas soja (classe 39) nivel municipal...")
     logger.info("  ATENCAO: download pode ser grande (~660MB)")
 
-    df = await cobertura(nivel="municipio", classe_id=CLASSE_SOJA)
+    df = await cobertura(nivel="municipio", classe_id=CLASSE_SOJA, colecao=10)
     logger.info(f"  Registros brutos: {len(df):,}")
 
     return df
@@ -53,7 +53,7 @@ def match_municipalities(df_mapbiomas: pd.DataFrame, df_mun: pd.DataFrame) -> pd
     lookup = _build_name_lookup(df_mun)
 
     df = df_mapbiomas.copy()
-    df["_uf"] = df["estado"].str.upper()
+    df["_uf"] = df["uf"].str.upper()
     df["_nome_norm"] = df["municipio"].apply(_normalize_name)
 
     df["cod_ibge"] = df.apply(lambda row: lookup.get((row["_uf"], row["_nome_norm"])), axis=1)

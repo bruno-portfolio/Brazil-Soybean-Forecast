@@ -18,10 +18,10 @@ async def fetch_seguro_rural(year_start: int, year_end: int) -> pd.DataFrame:
 
     logger.info(f"Buscando PSR soja {year_start}-{year_end}...")
 
-    df_sin = await sinistros(cultura="soja", ano_inicio=year_start, ano_fim=year_end)
+    df_sin = await sinistros(produto="soja", ano_inicio=year_start, ano_fim=year_end)
     logger.info(f"  Sinistros: {len(df_sin):,}")
 
-    df_apol = await apolices(cultura="soja", ano_inicio=year_start, ano_fim=year_end)
+    df_apol = await apolices(produto="soja", ano_inicio=year_start, ano_fim=year_end)
     logger.info(f"  Apolices: {len(df_apol):,}")
 
     sin_agg = (

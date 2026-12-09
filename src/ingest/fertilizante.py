@@ -18,15 +18,6 @@ logger = logging.getLogger(__name__)
 
 OUTPUT_PATH = PROJECT_ROOT / "data" / "processed" / "fertilizante_uf.parquet"
 
-# NCMs cap. 31 — fertilizantes
-NCMS_FERTILIZANTE = [
-    "31042090",  # KCl
-    "31021010",  # Ureia
-    "31022100",  # Sulfato de amonio
-    "31054000",  # MAP
-    "31055900",  # NPK complexos
-]
-
 # Mapeamento UF sigla -> codigo IBGE
 UF_TO_CODE = {
     "AC": 12,
@@ -69,7 +60,7 @@ async def fetch_comexstat(year_start: int, year_end: int) -> pd.DataFrame | None
 
         for ano in range(year_start, year_end + 1):
             try:
-                df = await importacao(ano=ano, ncm=NCMS_FERTILIZANTE, agregacao="uf")
+                df = await importacao("fertilizantes", ano=ano)
                 all_dfs.append(df)
                 logger.info(f"  {ano}: {len(df):,} registros")
             except Exception as e:

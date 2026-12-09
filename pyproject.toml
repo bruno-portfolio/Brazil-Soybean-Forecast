@@ -40,7 +40,7 @@ dependencies = [
     "pandera>=0.18.0,<1.0.0",
     "dvc>=3.30.0,<4.0.0",
     "scipy>=1.11.0,<2.0.0",
-    "agrobr>=1.0.4,<2.0.0",
+    "agrobr @ git+https://github.com/bruno-portfolio/agrobr@3f754da6a2cb9d5b22ddee8e6bbd8f4db6e499ca",
     "duckdb>=1.5.0",
 ]
 
