@@ -281,6 +281,7 @@ def train_regional_models() -> RegionalTrainingResult:
     result_path = RESULTS_PATH / "regional_training_result.json"
     with open(result_path, "w") as fp:
         json.dump(asdict(result), fp, indent=2, default=str)
+        fp.write("\n")
 
     logger.info("\n" + "=" * 60)
     logger.info("COMPARATIVO DE PERFORMANCE")

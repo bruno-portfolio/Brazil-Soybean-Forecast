@@ -223,6 +223,7 @@ def train_conformal_predictors() -> ConformalResult:
     result_path = RESULTS_PATH / "conformal_result.json"
     with open(result_path, "w") as fp:
         json.dump(asdict(result), fp, indent=2)
+        fp.write("\n")
 
     logger.info(f"\n  Tempo de calibracao: {training_time:.1f}s")
 

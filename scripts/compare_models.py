@@ -200,6 +200,7 @@ def main():
     comparison_path = RESULTS_PATH / "comparison_v1_v2.json"
     with open(comparison_path, "w") as f:
         json.dump(all_results, f, indent=2, default=str)
+        f.write("\n")
     logger.info(f"\nResultados salvos em: {comparison_path}")
 
 

@@ -397,7 +397,7 @@ def run_full_evaluation(model_version: str = "v2") -> dict[str, Any]:
 
     report_path = RESULTS_PATH / "evaluation_report.md"
     with open(report_path, "w", encoding="utf-8") as f:
-        f.write(report)
+        f.write(report + "\n")
 
     results = {
         "model_version": model_version,
@@ -412,6 +412,7 @@ def run_full_evaluation(model_version: str = "v2") -> dict[str, Any]:
     results_path = RESULTS_PATH / "evaluation_results.json"
     with open(results_path, "w") as f:
         json.dump(results, f, indent=2, default=str)
+        f.write("\n")
 
     logger.info("=" * 60)
     logger.info("RESUMO DA AVALIACAO")

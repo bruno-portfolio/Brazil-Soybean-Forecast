@@ -130,6 +130,7 @@ def main():
     out_path = PROJECT_ROOT / "results" / f"validation_real_{args.ano}.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
+        f.write("\n")
 
     logger.info(json.dumps(result, indent=2, ensure_ascii=False))
     logger.info(f"Resultado salvo em: {out_path}")

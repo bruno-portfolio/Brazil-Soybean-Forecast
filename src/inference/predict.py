@@ -434,6 +434,7 @@ def save_predictions(df: pd.DataFrame, years: list, model_info: dict) -> None:
 
     with open(OUTPUT_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(metadata, f, indent=2, ensure_ascii=False)
+        f.write("\n")
     logger.info(f"  Metadados salvos em: {OUTPUT_JSON_PATH}")
 
 

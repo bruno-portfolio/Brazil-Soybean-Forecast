@@ -155,6 +155,7 @@ def save_model(
     metadata_path = MODELS_PATH / f"model_{version}_metadata.json"
     with open(metadata_path, "w") as f:
         json.dump(metadata, f, indent=2, default=str)
+        f.write("\n")
 
     return str(model_path)
 
@@ -298,11 +299,13 @@ def main(version: str = "v2") -> None:
     result_path = RESULTS_PATH / f"training_result_{version}.json"
     with open(result_path, "w") as f:
         json.dump(asdict(result), f, indent=2, default=str)
+        f.write("\n")
 
     # Manter compatibilidade: training_result.json aponta para versao mais recente
     compat_path = RESULTS_PATH / "training_result.json"
     with open(compat_path, "w") as f:
         json.dump(asdict(result), f, indent=2, default=str)
+        f.write("\n")
 
     logger.info(f"\nResultado salvo em: {result_path}")
 

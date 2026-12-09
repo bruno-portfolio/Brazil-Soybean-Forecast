@@ -95,6 +95,7 @@ def save_results(results: dict[str, BaselineResults], path: Path | None = None) 
 
     with open(path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
+        f.write("\n")
 
     return path
 

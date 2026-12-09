@@ -502,6 +502,7 @@ def run_explainability_analysis(model_version: str = "v2") -> dict[str, Any]:
     results_path = RESULTS_PATH / "explainability_results.json"
     with open(results_path, "w") as f:
         json.dump(results, f, indent=2, default=float)
+        f.write("\n")
 
     logger.info(f"  - {results_path}")
 

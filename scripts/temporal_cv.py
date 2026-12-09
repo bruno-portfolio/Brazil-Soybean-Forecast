@@ -204,6 +204,7 @@ def main():
     output_path = RESULTS_PATH / "temporal_cv_results.json"
     with open(output_path, "w") as f:
         json.dump(result, f, indent=2, default=str)
+        f.write("\n")
     logger.info(f"\nResultados salvos em: {output_path}")
 
 
