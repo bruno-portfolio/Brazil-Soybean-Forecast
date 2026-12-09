@@ -257,8 +257,8 @@ def train_regional_models() -> RegionalTrainingResult:
     training_time = time.time() - start_time
 
     result = RegionalTrainingResult(
-        sul_model_path=str(sul_path),
-        cerrado_model_path=str(cerrado_path),
+        sul_model_path=sul_path.relative_to(PROJECT_ROOT).as_posix(),
+        cerrado_model_path=cerrado_path.relative_to(PROJECT_ROOT).as_posix(),
         feature_names=feature_cols,
         sul_metrics={
             "test": test_metrics_sul,

@@ -208,8 +208,8 @@ def train_conformal_predictors() -> ConformalResult:
     training_time = time.time() - start_time
 
     result = ConformalResult(
-        sul_calibrator_path=str(sul_calibrator_path),
-        cerrado_calibrator_path=str(cerrado_calibrator_path),
+        sul_calibrator_path=sul_calibrator_path.relative_to(PROJECT_ROOT).as_posix(),
+        cerrado_calibrator_path=cerrado_calibrator_path.relative_to(PROJECT_ROOT).as_posix(),
         coverage_80_sul=coverage_80_sul,
         coverage_80_cerrado=coverage_80_cerrado,
         coverage_80_combined=coverage_80_combined,

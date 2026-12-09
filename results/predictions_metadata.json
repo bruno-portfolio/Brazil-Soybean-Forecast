@@ -11,8 +11,8 @@
   "n_predictions": 4912,
   "dataset_hash": "a6979f67458e",
   "model_paths": [
-    "C:\\Dev - Projetos\\Machine Learning\\Brazil-Soybean-Forecast\\models\\model_sul.pkl",
-    "C:\\Dev - Projetos\\Machine Learning\\Brazil-Soybean-Forecast\\models\\model_cerrado.pkl"
+    "models/model_sul.pkl",
+    "models/model_cerrado.pkl"
   ],
   "feature_names": [
     "precip_total_mm",

@@ -452,7 +452,10 @@ def load_inference_models() -> dict:
             "models": (model_sul, model_cerrado),
             "calibrators": (calibrator_sul, calibrator_cerrado),
             "feature_names": metadata["feature_names"],
-            "model_paths": [str(MODEL_SUL_PATH), str(MODEL_CERRADO_PATH)],
+            "model_paths": [
+                MODEL_SUL_PATH.relative_to(PROJECT_ROOT).as_posix(),
+                MODEL_CERRADO_PATH.relative_to(PROJECT_ROOT).as_posix(),
+            ],
             "model_version": "v3-regional",
             "test_metrics": metadata.get("combined_metrics", {}),
         }
@@ -464,7 +467,7 @@ def load_inference_models() -> dict:
         "models": (load_model(),),
         "calibrators": (None, None),
         "feature_names": metadata["feature_names"],
-        "model_paths": [str(MODEL_PATH)],
+        "model_paths": [MODEL_PATH.relative_to(PROJECT_ROOT).as_posix()],
         "model_version": MODEL_VERSION,
         "test_metrics": metadata.get("test_metrics", {}),
     }

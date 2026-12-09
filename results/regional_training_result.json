@@ -1,6 +1,6 @@
 {
-  "sul_model_path": "C:\\Dev - Projetos\\Machine Learning\\Brazil-Soybean-Forecast\\models\\model_sul.pkl",
-  "cerrado_model_path": "C:\\Dev - Projetos\\Machine Learning\\Brazil-Soybean-Forecast\\models\\model_cerrado.pkl",
+  "sul_model_path": "models/model_sul.pkl",
+  "cerrado_model_path": "models/model_cerrado.pkl",
   "feature_names": [
     "precip_total_mm",
     "tmean_avg",

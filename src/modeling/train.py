@@ -157,7 +157,7 @@ def save_model(
         json.dump(metadata, f, indent=2, default=str)
         f.write("\n")
 
-    return str(model_path)
+    return model_path.relative_to(PROJECT_ROOT).as_posix()
 
 
 def train_and_evaluate(version: str = "v1") -> TrainingResult:

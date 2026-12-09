@@ -1,5 +1,5 @@
 {
-  "model_path": "C:\\Dev - Projetos\\Machine Learning\\Brazil-Soybean-Forecast\\models\\model_v2.pkl",
+  "model_path": "models/model_v2.pkl",
   "feature_names": [
     "precip_total_mm",
     "tmean_avg",

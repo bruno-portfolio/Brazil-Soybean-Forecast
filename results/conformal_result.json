@@ -1,6 +1,6 @@
 {
-  "sul_calibrator_path": "C:\\Dev - Projetos\\Machine Learning\\Brazil-Soybean-Forecast\\models\\conformal_sul.pkl",
-  "cerrado_calibrator_path": "C:\\Dev - Projetos\\Machine Learning\\Brazil-Soybean-Forecast\\models\\conformal_cerrado.pkl",
+  "sul_calibrator_path": "models/conformal_sul.pkl",
+  "cerrado_calibrator_path": "models/conformal_cerrado.pkl",
   "coverage_80_sul": 0.9741131351869607,
   "coverage_80_cerrado": 0.8076923076923077,
   "coverage_80_combined": 0.8743757203227046,
