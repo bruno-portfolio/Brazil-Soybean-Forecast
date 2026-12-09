@@ -48,7 +48,7 @@ async def fetch_seguro_rural(year_start: int, year_end: int) -> pd.DataFrame:
     merged["cod_ibge"] = pd.to_numeric(merged["cod_ibge"], errors="coerce").astype("Int64")
     merged = merged.dropna(subset=["cod_ibge"])
     merged["cod_ibge"] = merged["cod_ibge"].astype("int64")
-    merged["ano"] = merged["ano"].astype(int)
+    merged["ano"] = merged["ano"].astype(int) + 1
 
     logger.info(f"  Registros finais: {len(merged):,}")
     logger.info(f"  Municipios: {merged['cod_ibge'].nunique():,}")
