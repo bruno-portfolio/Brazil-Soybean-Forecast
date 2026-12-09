@@ -117,6 +117,7 @@ stages:
       - src/common/new_source_features.py
       - src/common/phenology.py
       - configs/features.yaml
+      - data/processed/climate_daily.parquet
       - data/processed/target_soja.parquet
       - data/processed/soil_properties.parquet
       - data/processed/oni_enso.parquet
@@ -249,6 +250,7 @@ stages:
       - models/conformal_sul.pkl
       - models/conformal_cerrado.pkl
       - results/regional_training_result.json
+      - data/processed/climate_daily.parquet
       - data/processed/target_soja.parquet
       - data/processed/oni_enso.parquet
       - data/processed/soil_properties.parquet

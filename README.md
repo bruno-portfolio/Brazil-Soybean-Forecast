@@ -20,7 +20,7 @@
 - 111 engineered features: water balance, soil interactions, ENSO teleconnections, municipality history, NDVI
 - Expanding-window temporal CV (2016-2023): **MAE 419 +/- 57 kg/ha across 8 folds**
 - Conformal prediction intervals, recalibrated against the current models
-- DVC-orchestrated pipeline (20 stages) reproducible from a fresh clone
+- DVC-orchestrated pipeline (20 stages) reproducible from a fresh clone after a one-time climate download
 - Leakage guard executed inside the pipeline: historical features must be NaN when no past data exists, or the build aborts
 
 ![Model comparison](results/readme_model_comparison.png)
@@ -108,10 +108,13 @@ venv\Scripts\activate  # Windows
 pip install -e .
 ```
 
-The processed datasets and trained models are included — the dashboard and inference work out of the box.
+The processed datasets, trained models and 2024/2025 predictions are included — the dashboard works out of the box. Re-running inference (`python -m src.inference.predict`) or the pipeline also needs the NASA POWER daily climate file, which is not committed (see Option 2).
 
 ### Option 2: Reproduce the pipeline (DVC)
 ```bash
+# One-time: download NASA POWER daily climate (~550MB, gitignored, no DVC remote)
+python -m src.ingest.climate_power
+
 # Core pipeline: features -> baselines -> train -> conformal -> evaluate -> predict -> risk
 dvc repro
 
@@ -120,7 +123,7 @@ dvc repro train_regional
 dvc repro temporal_cv
 ```
 
-**Note:** ingest stages are `frozen` because they hit external APIs (NASA POWER alone is ~550MB across 2,763 municipalities). Re-run them on demand: `dvc repro --force ingest_climate`.
+**Note:** ingest stages are `frozen` because they hit external APIs (NASA POWER alone is ~550MB across 2,763 municipalities). `dvc repro` never runs frozen stages, so call their commands directly when you need fresh raw data (e.g. `python -m src.ingest.climate_power`).
 
 ### Run Dashboard
 ```bash
