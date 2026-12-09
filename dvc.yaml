@@ -114,6 +114,7 @@ stages:
       - src/common/new_source_features.py
       - src/common/phenology.py
       - configs/features.yaml
+      - data/processed/municipalities.parquet
       - data/processed/climate_daily.parquet
       - data/processed/target_soja.parquet
       - data/processed/soil_properties.parquet
@@ -240,18 +241,29 @@ stages:
     cmd: python -m src.inference.predict
     deps:
       - src/inference/predict.py
+      - src/features/build_features.py
       - src/common/conformal.py
+      - src/common/features.py
+      - src/common/phenology.py
+      - src/common/climate_aggregation.py
+      - src/common/water_balance.py
       - src/common/new_source_features.py
+      - configs/features.yaml
       - models/model_sul.pkl
       - models/model_cerrado.pkl
       - models/conformal_sul.pkl
       - models/conformal_cerrado.pkl
       - results/regional_training_result.json
+      - data/processed/municipalities.parquet
       - data/processed/climate_daily.parquet
       - data/processed/target_soja.parquet
       - data/processed/oni_enso.parquet
       - data/processed/soil_properties.parquet
       - data/processed/ndvi_safra.parquet
+      - data/processed/pivos_irrigacao.parquet
+      - data/processed/fertilizante_uf.parquet
+      - data/processed/seguro_rural.parquet
+      - data/processed/mapbiomas_soja.parquet
     outs:
       - results/predictions_2024_2025.parquet:
           cache: false
