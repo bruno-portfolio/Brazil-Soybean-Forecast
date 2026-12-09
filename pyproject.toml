@@ -55,7 +55,7 @@ dev = [
     "jupyter>=1.0.0,<2.0.0",
 ]
 dashboard = [
-    "streamlit>=1.29.0,<2.0.0",
+    "streamlit>=1.51.0,<2.0.0",
     "plotly>=5.18.0,<6.0.0",
 ]
 experiments = [

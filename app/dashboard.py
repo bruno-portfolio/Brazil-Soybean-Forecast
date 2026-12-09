@@ -251,7 +251,7 @@ def page_visao_geral():
         xaxis_title="Produtividade Prevista (kg/ha)",
         yaxis_title="",
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     if df_risk is not None:
         st.subheader(f"Distribuicao de Risco - Safra {safra_selecionada}")
@@ -279,7 +279,7 @@ def page_visao_geral():
                     {"text": "Rating", "x": 0.5, "y": 0.5, "font_size": 14, "showarrow": False}
                 ],
             )
-            st.plotly_chart(fig_risk, use_container_width=True)
+            st.plotly_chart(fig_risk, width="stretch")
 
         with col2:
             st.markdown(
@@ -391,7 +391,7 @@ def page_validacao():
                 "Municipios": [sul_test.get("n_samples", 0), cerrado_test.get("n_samples", 0)],
             }
         )
-        st.dataframe(erro_regiao, use_container_width=True, hide_index=True)
+        st.dataframe(erro_regiao, width="stretch", hide_index=True)
 
         st.markdown(
             """
@@ -434,7 +434,7 @@ def page_validacao():
             annotation_text=f"Media: {summary.get('mean_mae_kg_ha', 0):.0f} kg/ha",
         )
         fig2.update_layout(height=400, xaxis_title="Safra de teste", yaxis_title="MAE (kg/ha)")
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, width="stretch")
 
         st.markdown(
             f"""
@@ -534,7 +534,7 @@ def page_municipio():
                 yaxis={"range": [0, row["pred_upper_80_kg_ha"] * 1.2]},
             )
 
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
         st.markdown(
             """
@@ -704,7 +704,7 @@ def page_regional():
                 "% Alto Risco": "{:.1f}%",
             }
         ),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -729,7 +729,7 @@ def page_regional():
             yaxis_title="",
             showlegend=False,
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 
 def page_monitoramento():
@@ -810,7 +810,7 @@ def page_monitoramento():
             yaxis_title="MAE (kg/ha)",
             showlegend=False,
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     else:
         st.info("Execute `python -m scripts.temporal_cv` para gerar o historico de erro.")
 
