@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 OUTPUT_PATH = PROJECT_ROOT / "data" / "processed" / "ndvi_safra.parquet"
 
 
-def assign_phase(month: int, phases: dict) -> str:
+def assign_phase(month: int, phases: dict) -> str | None:
     """Atribui fase fenologica."""
     for phase, months in phases.items():
         if month in months:
@@ -83,7 +83,7 @@ def aggregate_ndvi_by_safra(df: pd.DataFrame, config: dict) -> pd.DataFrame:
     return df_agg
 
 
-def main(input_file: str = None):
+def main(input_file: str | None = None):
     """Pipeline principal."""
     logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
     logger.info("=" * 60)

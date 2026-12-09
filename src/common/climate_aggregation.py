@@ -46,7 +46,7 @@ def aggregate_climate_duckdb(
     # 2. ETo vetorizado per-municipio (numpy, batch por lat)
     _lat_lookup = lat_lookup or {}
     if _lat_lookup:
-        unique_lats = {}
+        unique_lats: dict[float, list] = {}
         for cod in df["cod_ibge"].unique():
             lat = _lat_lookup.get(cod, LATITUDE_DEFAULT)
             unique_lats.setdefault(lat, []).append(cod)

@@ -99,7 +99,7 @@ class RiskTranslator:
 
     def __init__(
         self,
-        custos_por_uf: dict = None,
+        custos_por_uf: dict | None = None,
         preco_saca_default: float = 115.0,
     ):
         """Inicializa o tradutor de risco."""
@@ -237,10 +237,10 @@ class RiskTranslator:
         pred_upper_80: float,
         uf: str,
         ano: int = 2024,
-        preco_saca: float = None,
-        custo_ha: float = None,
-        cod_ibge: int = None,
-        municipio: str = None,
+        preco_saca: float | None = None,
+        custo_ha: float | None = None,
+        cod_ibge: int | None = None,
+        municipio: str | None = None,
     ) -> AnaliseRisco:
         """Calcula analise de risco completa para um municipio."""
         preco = preco_saca or self.preco_saca_default
@@ -288,7 +288,7 @@ class RiskTranslator:
         col_ano: str = "ano",
         col_cod_ibge: str = "cod_ibge",
         col_municipio: str = "nome",
-        preco_saca: float = None,
+        preco_saca: float | None = None,
     ) -> pd.DataFrame:
         """Analisa risco para um DataFrame de previsoes."""
         resultados = []

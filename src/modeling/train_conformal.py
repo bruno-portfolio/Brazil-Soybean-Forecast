@@ -196,11 +196,11 @@ def train_conformal_predictors() -> ConformalResult:
     sul_calibrator_path = MODELS_PATH / "conformal_sul.pkl"
     cerrado_calibrator_path = MODELS_PATH / "conformal_cerrado.pkl"
 
-    with open(sul_calibrator_path, "wb") as f:
-        pickle.dump(calibrator_sul, f)
+    with open(sul_calibrator_path, "wb") as out:
+        pickle.dump(calibrator_sul, out)
 
-    with open(cerrado_calibrator_path, "wb") as f:
-        pickle.dump(calibrator_cerrado, f)
+    with open(cerrado_calibrator_path, "wb") as out:
+        pickle.dump(calibrator_cerrado, out)
 
     logger.info(f"\n  Calibrador Sul salvo em: {sul_calibrator_path}")
     logger.info(f"  Calibrador Cerrado salvo em: {cerrado_calibrator_path}")
@@ -221,8 +221,8 @@ def train_conformal_predictors() -> ConformalResult:
     )
 
     result_path = RESULTS_PATH / "conformal_result.json"
-    with open(result_path, "w") as f:
-        json.dump(asdict(result), f, indent=2)
+    with open(result_path, "w") as fp:
+        json.dump(asdict(result), fp, indent=2)
 
     logger.info(f"\n  Tempo de calibracao: {training_time:.1f}s")
 

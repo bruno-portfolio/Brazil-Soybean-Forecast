@@ -151,7 +151,7 @@ def validate_target(df: pd.DataFrame, config: dict | None = None) -> dict:
     year_start = config.get("year_start", 2000)
     year_end = config.get("year_end", 2023)
 
-    results = {}
+    results: dict[str, dict | bool] = {}
 
     validations = [
         ("primary_key", lambda: validate_primary_key(df)),

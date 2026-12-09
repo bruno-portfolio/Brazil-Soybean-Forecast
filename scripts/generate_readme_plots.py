@@ -272,8 +272,8 @@ print("  3/5 readme_scatter.png")
 # ===================================================================
 # PLOT 4: FEATURE IMPORTANCE (Top 20)
 # ===================================================================
-with open("results/regional_training_result.json") as f:
-    tr = json.load(f)
+with open("results/regional_training_result.json") as fp:
+    tr = json.load(fp)
 
 # Combina importancia Sul + Cerrado (soma)
 fi_sul_raw = tr["feature_importance_sul"]
@@ -320,14 +320,14 @@ pretty = {
 labels = [pretty.get(f, f) for f in feats]
 
 cat_colors = []
-for f in feats:
-    if f.startswith("produtividade") or f == "trend" or f.startswith("mun_yield"):
+for feat in feats:
+    if feat.startswith("produtividade") or feat == "trend" or feat.startswith("mun_yield"):
         cat_colors.append(C_BLUE)
-    elif any(k in f for k in ["deficit", "water", "precip", "eto", "dry"]):
+    elif any(k in feat for k in ["deficit", "water", "precip", "eto", "dry"]):
         cat_colors.append(C_GREEN)
-    elif any(k in f for k in ["oni", "la_nina", "el_nino"]):
+    elif any(k in feat for k in ["oni", "la_nina", "el_nino"]):
         cat_colors.append(C_ORANGE)
-    elif any(k in f for k in ["radiation", "temp", "hot", "gdd", "tmean", "tmin", "tmax"]):
+    elif any(k in feat for k in ["radiation", "temp", "hot", "gdd", "tmean", "tmin", "tmax"]):
         cat_colors.append(C_RED)
     else:
         cat_colors.append(C_GRAY)

@@ -169,7 +169,7 @@ class DriftAnalyzer:
         df_train: pd.DataFrame,
         df_test: pd.DataFrame,
         feature_cols: list[str],
-        error_by_year: dict = None,
+        error_by_year: dict | None = None,
     ) -> DriftReport:
         """Analisa drift completo entre treino e teste."""
         from datetime import datetime

@@ -279,8 +279,8 @@ def train_regional_models() -> RegionalTrainingResult:
     )
 
     result_path = RESULTS_PATH / "regional_training_result.json"
-    with open(result_path, "w") as f:
-        json.dump(asdict(result), f, indent=2, default=str)
+    with open(result_path, "w") as fp:
+        json.dump(asdict(result), fp, indent=2, default=str)
 
     logger.info("\n" + "=" * 60)
     logger.info("COMPARATIVO DE PERFORMANCE")
@@ -309,8 +309,8 @@ def train_regional_models() -> RegionalTrainingResult:
 
     single_model_path = RESULTS_PATH / "training_result.json"
     if single_model_path.exists():
-        with open(single_model_path) as f:
-            single_result = json.load(f)
+        with open(single_model_path) as fp:
+            single_result = json.load(fp)
         single_mae = single_result["test_metrics"]["mae_kg_ha"]
 
         improvement = (single_mae - combined_metrics["mae_kg_ha"]) / single_mae * 100

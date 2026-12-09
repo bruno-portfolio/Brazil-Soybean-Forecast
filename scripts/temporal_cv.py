@@ -64,7 +64,7 @@ def run_temporal_cv() -> dict:
         logger.info(f"\n--- Fold test_year={test_year} (train<=  {train_end}, val={val_year}) ---")
         logger.info(f"  Train: {len(df_train):,}  Val: {len(df_val):,}  Test: {len(df_test):,}")
 
-        fold_result = {
+        fold_result: dict = {
             "test_year": test_year,
             "val_year": val_year,
             "train_years": f"2000-{train_end}",
