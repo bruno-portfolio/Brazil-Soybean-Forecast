@@ -49,7 +49,7 @@
 | **Cerrado** (MT, GO, MS, etc.) | 340 kg/ha | 303 kg/ha | **-10.8%** |
 | **Combined** | 438 kg/ha | 401 kg/ha | **-8.3%** |
 
-*Test set: 2,603 municipality-year observations (2023 harvest season). Baseline computed on the same rows.*
+*Test set: 2,603 municipality-year observations (2023 harvest season). Model MAE uses all 2,603 rows; the MA3 baseline needs at least one prior harvest and covers 2,541 of them (`results/baselines.json`).*
 
 ### Temporal Cross-Validation (Expanding Window)
 
@@ -287,7 +287,7 @@ Climate anomalies (expanding window, shifted — no current-year information), E
 
 1. **Climate Variability**: South Brazil has higher inter-annual variability due to La Nina/El Nino
 2. **Different Yield Distributions**: Cerrado has higher, more stable yields; South has a wider range
-3. **Specialization via data, not hyperparameters**: both models share the same LightGBM configuration; the gain comes from each model fitting its own region's climate-yield relationship (early stopping picks ~45 trees for the volatile South vs ~106 for the Cerrado)
+3. **Specialization via data, not hyperparameters**: both models share the same LightGBM configuration; the gain comes from each model fitting its own region's climate-yield relationship (early stopping picks 41 trees for the volatile South vs 120 for the Cerrado)
 
 ---
 
